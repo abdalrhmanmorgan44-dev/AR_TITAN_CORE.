@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <style>
+    /* التعديل الجذري للترتيب والمسافات */
+    header {
+        padding: 15px 5%;
+        display: flex;
+        justify-content: space-between; /* ده اللي هيخلي اللوجو في ناحية والخدمات في ناحية */
+        align-items: center;
+        position: fixed;
+        width: 90%; /* تعديل العرض ليتناسب مع الهوامش */
+        top: 0;
+        right: 0;
+        left: 0;
+        margin: auto;
+        z-index: 1000;
+        background: rgba(5, 7, 10, 0.85);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+        border-radius: 0 0 20px 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--primary);
+        text-shadow: var(--neon-shadow);
+        flex-shrink: 0; /* يمنع اللوجو من الانضغاط */
+    }
+
+    nav {
+        display: flex;
+        gap: 30px; /* مسافة ثابتة ومحترمة بين الروابط */
+        align-items: center;
+    }
+
+    nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 400;
+        transition: 0.3s;
+        white-space: nowrap; /* يمنع الكلام ينزل تحت بعضه */
+    }
+
+    nav a:hover {
+        color: var(--primary);
+        text-shadow: 0 0 10px var(--primary);
+    }
+
+    /* تحسين قسم الهيرو عشان الكلام ميبقاش لازق في الهيدر */
+    .hero {
+        padding-top: 100px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* تعديل للموبايل عشان ميبقاش فيه تداخل */
+    @media (max-width: 768px) {
+        header {
+            flex-direction: column;
+            gap: 15px;
+            width: 95%;
+        }
+        nav {
+            gap: 15px;
+            font-size: 13px;
+        }
+        .hero h1 { font-size: 2.5rem; }
+    }
+</style>
+
+<header>
+    <div class="logo titan-font">AR_TITAN <span style="color:#fff">CORE</span></div>
+    <nav>
+        <a href="#about">عن الشركة</a>
+        <a href="#services">الخدمات</a>
+        <a href="#portfolio">المشاريع</a>
+        <a href="#team">الفريق</a>
+        <a href="#contact" style="background: var(--primary); color: #000; padding: 8px 20px; border-radius: 5px; font-weight: bold;">تواصل معنا</a>
+    </nav>
+</header>
+<style>
+    /* تأثير الشبكة المتحركة في الخلفية */
+    .bg-grid {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: 
+            linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* تأثير التوهج في الزوايا */
+    .glow-sphere {
+        position: absolute;
+        width: 400px; height: 400px;
+        background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        filter: blur(50px);
+        z-index: -1;
+        animation: float 10s infinite alternate;
+    }
+
+    @keyframes float {
+        from { transform: translate(0, 0); }
+        to { transform: translate(100px, 50px); }
+    }
+
+    /* قسم الأرقام الفخم */
+    .achievements {
+        display: flex;
+        justify-content: space-around;
+        padding: 60px 8%;
+        background: linear-gradient(to bottom, transparent, rgba(0, 242, 254, 0.02), transparent);
+        border-top: 1px solid rgba(0, 242, 254, 0.1);
+        border-bottom: 1px solid rgba(0, 242, 254, 0.1);
+        margin: 50px 0;
+    }
+
+    .counter-box { text-align: center; }
+    .counter-box h2 { 
+        font-family: 'Orbitron', sans-serif; 
+        font-size: 3rem; 
+        color: var(--primary); 
+        margin: 0;
+        text-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    }
+    .counter-box p { color: #8892b0; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+
+    /* تحسين شكل الأزرار */
+    .btn-main {
+        position: relative;
+        padding: 15px 40px;
+        border: none;
+        background: linear-gradient(45deg, #00f2fe, #4facfe);
+        color: #000;
+        font-weight: 900;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    }
+    .btn-main:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(0, 242, 254, 0.7);
+    }
+</style>
+
+<div class="bg-grid"></div>
+<div class="glow-sphere" style="top: 10%; right: 5%;"></div>
+<div class="glow-sphere" style="bottom: 10%; left: 5%;"></div>
+
+<section class="achievements">
+    <div class="counter-box">
+        <h2 class="titan-font">80+</h2>
+        <p>Expert Engineers</p>
+    </div>
+    <div class="counter-box">
+        <h2 class="titan-font">150+</h2>
+        <p>Projects Delivered</p>
+    </div>
+    <div class="counter-box">
+        <h2 class="titan-font">24/7</h2>
+        <p>Core Support</p>
+    </div>
+    <div class="counter-box">
+        <h2 class="titan-font">AI</h2>
+        <p>Deep Integration</p>
+    </div>
+</section>
+<section id="portfolio" style="padding: 100px 8%; background: #0b0e14; position: relative; overflow: hidden;">
+    <div style="text-align: center; margin-bottom: 60px;">
+        <h2 class="titan-font" style="font-size: 2.5rem; color: var(--primary);">SUCCESS STORIES</h2>
+        <p style="color: #8892b0;">مشاريع تم تنفيذها بأعلى معايير الجودة والابتكار</p>
+    </div>
+
+    <div class="portfolio-grid">
+        
+        <div class="project-card">
+            <div class="project-info">
+                <h3>Alamira Office</h3>
+                <p>منصة متكاملة للخدمات المكتبية والأثاث</p>
+                <a href="https://alamira-office.com/" target="_blank" class="visit-btn">زيارة الموقع</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <h3>Mema Hijab</h3>
+                <p>متجر إلكتروني عصري للأزياء</p>
+                <a href="https://memahijab.com/" target="_blank" class="visit-btn">زيارة الموقع</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <h3>Kredeplast</h3>
+                <p>واجهة صناعية متطورة لقطاع اللدائن</p>
+                <a href="https://www.kredeplast.com/" target="_blank" class="visit-btn">زيارة الموقع</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <h3>MedFlix Edu</h3>
+                <p>منصة تعليمية طبية رائدة</p>
+                <a href="https://medflixedu.com/" target="_blank" class="visit-btn">زيارة الموقع</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <h3>Azhar CPD</h3>
+                <p>نظام تطوير مهني متخصص</p>
+                <a href="https://azharcpd.com/" target="_blank" class="visit-btn">زيارة الموقع</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <h3>Eterna Egypt Tours</h3>
+                <p>منصة حجز سياحي عالمية</p>
+                <a href="https://eternaegypttours.com" target="_blank" class="visit-btn">زيارة الموقع</a>
+            </div>
+        </div>
+
+        <div class="project-card mobile-app">
+            <div class="project-info">
+                <h3>Brain Storm App</h3>
+                <p>تطبيق أندرويد تفاعلي على Google Play</p>
+                <a href="https://play.google.com/store/apps/details?id=com.brain_storm_salah" target="_blank" class="visit-btn">تحميل التطبيق</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <h3>Al-Bayan App</h3>
+                <p>نظام إداري وتطبيقي متكامل</p>
+                <a href="https://app.albayan.site" target="_blank" class="visit-btn">فتح التطبيق</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .project-card {
+        height: 250px;
+        background: linear-gradient(45deg, #161b22, #0d1117);
+        border: 1px solid rgba(0, 242, 254, 0.1);
+        border-radius: 15px;
+        display: flex;
+        align-items: flex-end;
+        padding: 30px;
+        position: relative;
+        transition: 0.5s;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .project-card::before {
+        content: "CODE";
+        position: absolute;
+        top: 20px; right: 20px;
+        font-family: 'Orbitron';
+        font-size: 4rem;
+        color: rgba(0, 242, 254, 0.03);
+        z-index: 0;
+    }
+
+    .project-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: var(--primary);
+        box-shadow: 0 15px 40px rgba(0, 242, 254, 0.15);
+    }
+
+    .project-info {
+        z-index: 1;
+        width: 100%;
+    }
+
+    .project-info h3 {
+        font-family: 'Orbitron', sans-serif;
+        color: var(--primary);
+        margin-bottom: 5px;
+        font-size: 1.4rem;
+    }
+
+    .project-info p {
+        color: #8892b0;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+
+    .visit-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background: transparent;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .visit-btn:hover {
+        background: var(--primary);
+        color: #000;
+    }
+
+    .mobile-app {
+        border-right: 4px solid var(--primary);
+    }
+</style>
+    <section id="contact" style="padding: 100px 8%; background: #05070a; border-top: 1px solid rgba(0, 242, 254, 0.1);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: start;">
+            
+            <div class="contact-info">
+                <h2 class="titan-font" style="color: var(--primary); font-size: 2.5rem;">GET IN TOUCH</h2>
+                <p style="color: #8892b0; line-height: 1.8;">نحن هنا لتحويل أفكارك إلى واقع رقمي. فريقنا المكون من 80 مهندس جاهز لبدء مشروعك القادم بالذكاء الاصطناعي.</p>
+                
+                <div style="margin-top: 30px;">
+                    <p style="color: #fff;">📍 <span style="margin-right: 10px;">الشرقية، الزقازيق - المقر الرئيسي</span></p>
+                    <p style="color: #fff;">📧 <span style="margin-right: 10px;">contact@artitancore.com</span></p>
+                    <p style="color: #fff;">📞 <span style="margin-right: 10px;">+20 123 456 789</span></p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <input type="text" placeholder="الاسم بالكامل" class="form-input">
+                <input type="email" placeholder="البريد الإلكتروني" class="form-input">
+                <textarea placeholder="اشرح لنا فكرة مشروعك..." class="form-input" style="height: 150px;"></textarea>
+                <button class="btn-main" style="width: 100%; margin-top: 20px;">إرسال الرسالة الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px 8%; background: #000; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="logo titan-font" style="margin-bottom: 20px;">AR_TITAN <span style="color:#fff">CORE</span></div>
+        <p style="color: #444; font-size: 0.8rem; letter-spacing: 1px;">
+            &copy; 2026 AR_TITAN CORE. ALL RIGHTS RESERVED. 
+            <br>POWERED BY 80+ ELITE ENGINEERS
+        </p>
+        
+        <div style="margin-top: 20px;">
+            <a href="#" style="color: #8892b0; text-decoration: none; margin: 0 10px; font-size: 12px;">Back to Top ↑</a>
+        </div>
+    </footer>
+
+    <style>
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 242, 254, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            margin-bottom: 15px;
+            outline: none;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.05);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            font-size: 1rem;
+        }
+    </style>
+    <section id="contact" style="padding: 100px 8%; background: radial-gradient(circle at bottom right, #0a192f 0%, #05070a 100%); border-top: 1px solid rgba(0, 242, 254, 0.15);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 60px; align-items: center;">
+            
+            <div class="contact-info">
+                <h2 class="titan-font" style="color: var(--primary); font-size: 2.8rem; margin-bottom: 20px;">CORE CONTACT</h2>
+                <p style="color: #8892b0; font-size: 1.1rem; line-height: 1.8; margin-bottom: 40px;">نحن في **AR_TITAN CORE** مستعدون دائماً للإجابة على استفساراتكم التقنية. تواصل مباشرة مع الإدارة التنفيذية.</p>
+                
+                <div class="contact-methods">
+                    <a href="tel:01098491796" class="contact-link">
+                        <span class="icon">📞</span>
+                        <div class="text">
+                            <strong>الهاتف المباشر</strong>
+                            <span>01098491796</span>
+                        </div>
+                    </a>
+
+                    <a href="mailto:abdalrhmanmorgan44@gmail.com" class="contact-link">
+                        <span class="icon">📧</span>
+                        <div class="text">
+                            <strong>البريد الرسمي</strong>
+                            <span>abdalrhmanmorgan44@gmail.com</span>
+                        </div>
+                    </a>
+
+                    <div class="contact-link">
+                        <span class="icon">📍</span>
+                        <div class="text">
+                            <strong>المقر الرئيسي</strong>
+                            <span>الشرقية، الزقازيق</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="premium-form">
+                <h3 class="titan-font" style="color: #fff; margin-bottom: 25px; font-size: 1.2rem;">إرسال استفسار سريع</h3>
+                <input type="text" placeholder="اسمك الكريم" class="form-input">
+                <input type="email" placeholder="بريدك الإلكتروني" class="form-input">
+                <textarea placeholder="كيف يمكن لـ 80 مهندس مساعدتك اليوم؟" class="form-input" style="height: 120px;"></textarea>
+                <button class="btn-main" style="width: 100%; letter-spacing: 2px;">SEND TO CORE</button>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 50px 8%; background: #000; text-align: center;">
+        <div class="logo titan-font" style="font-size: 30px; margin-bottom: 15px;">AR_TITAN <span style="color:#fff">CORE</span></div>
+        <div style="height: 2px; width: 50px; background: var(--primary); margin: 0 auto 20px;"></div>
+        <p style="color: #666; font-size: 0.85rem; max-width: 600px; margin: 0 auto;">
+            &copy; 2026 AR_TITAN CORE. جميع الحقوق محفوظة لـ عبد الرحمن مورجان.
+            <br>تصميم وتنفيذ وحدة الذكاء الاصطناعي الخاصة بالشركة.
+        </p>
+    </footer>
+
+    <style>
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: rgba(0, 242, 254, 0.08);
+            border-color: var(--primary);
+            transform: translateX(-10px);
+        }
+
+        .contact-link .icon {
+            font-size: 24px;
+            margin-left: 20px;
+            background: rgba(0, 242, 254, 0.1);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .contact-link .text strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+
+        .contact-link .text span {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .premium-form {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+<div id="cursor-dot"></div>
+<div id="cursor-outline"></div>
+
+<section style="padding: 60px 8%; background: #05070a; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05);">
+    <h3 class="titan-font" style="color: #444; font-size: 0.9rem; letter-spacing: 5px; margin-bottom: 40px;">OUR TECH STACK</h3>
+    <div class="tech-icons" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; opacity: 0.6; filter: grayscale(100%);">
+        <span style="font-weight: 900; color: #fff;">PYTHON</span>
+        <span style="font-weight: 900; color: #fff;">TENSORFLOW</span>
+        <span style="font-weight: 900; color: #fff;">NEXT.JS</span>
+        <span style="font-weight: 900; color: #fff;">FLUTTER</span>
+        <span style="font-weight: 900; color: #fff;">CYBER SECURITY</span>
+        <span style="font-weight: 900; color: #fff;">RUST</span>
+    </div>
+</section>
+
+<style>
+    /* تنسيق الماوس الجديد */
+    #cursor-dot, #cursor-outline {
+        position: fixed;
+        top: 0; left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 9999;
+        pointer-events: none;
+        transition: transform 0.1s ease-out;
+    }
+    #cursor-dot { width: 8px; height: 8px; background-color: var(--primary); }
+    #cursor-outline {
+        width: 40px; height: 40px;
+        border: 2px solid var(--primary);
+        transition: all 0.15s ease-out;
+    }
+
+    /* أنيميشن الظهور التدريجي */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .tech-icons span:hover {
+        filter: none;
+        opacity: 1;
+        color: var(--primary);
+        transition: 0.3s;
+        cursor: default;
+    }
+</style>
+
+<script>
+    // تحريك الماوس المخصص
+    const cursorDot = document.getElementById("cursor-dot");
+    const cursorOutline = document.getElementById("cursor-outline");
+
+    window.addEventListener("mousemove", (e) => {
+        const posX = e.clientX;
+        const posY = e.clientY;
+
+        cursorDot.style.left = `${posX}px`;
+        cursorDot.style.top = `${posY}px`;
+
+        cursorOutline.animate({
+            left: `${posX}px`,
+            top: `${posY}px`
+        }, { duration: 500, fill: "forwards" });
+    });
+
+    // كود أنيميشن التمرير (Reveal on Scroll)
+    function reveal() {
+        var reveals = document.querySelectorAll(".service-card, .project-card, .contact-info, .premium-form");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+    
+    // تفعيل الأنيميشن فور التحميل
+    window.onload = reveal;
+</script>
+<section id="founder-profile" class="reveal" style="padding: 100px 8%; background: #05070a; border-top: 2px solid var(--primary);">
+    <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 60px;">
+        
+        <div class="profile-frame">
+            <div class="glow-box">
+                <span style="font-size: 80px;">👨‍💻</span>
+            </div>
+            <div class="experience-tag titan-font">SYSTEMS ARCHITECT</div>
+        </div>
+
+        <div class="founder-details">
+            <h4 class="titan-font" style="color: var(--primary); letter-spacing: 5px; margin-bottom: 10px;">FOUNDER & CEO</h4>
+            <h2 style="font-size: 3.5rem; margin: 0; color: #fff; font-family: 'Cairo', sans-serif;">عبد الرحمن مورجان</h2>
+            <div class="roles-container">
+                <span>صاحب الشركة</span>
+                <span class="divider">|</span>
+                <span>مهندس النظم</span>
+                <span class="divider">|</span>
+                <span>المطور الرئيسي</span>
+            </div>
+            
+            <p style="color: #8892b0; line-height: 1.8; margin-top: 25px; font-size: 1.1rem; max-width: 600px;">
+                قائد الرؤية التقنية في **AR_TITAN CORE**. بخبرتي كمهندس نظم ومطور رئيسي، أدير فريقاً من 80 مهندساً لنقدم حلولاً برمجية وذكاءً اصطناعياً يتخطى التوقعات. نحن لا نبني مجرد كود، بل نبني مستقبل التكنولوجيا.
+            </p>
+
+            <div class="tech-badges">
+                <div class="badge">Full Stack</div>
+                <div class="badge">AI Solutions</div>
+                <div class="badge">Core Architecture</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .roles-container {
+        font-size: 1.3rem;
+        color: var(--primary);
+        margin-top: 10px;
+        font-weight: bold;
+    }
+    .roles-container .divider {
+        color: #fff;
+        margin: 0 10px;
+        opacity: 0.3;
+    }
+    .profile-frame {
+        position: relative;
+        padding: 20px;
+    }
+    .glow-box {
+        width: 250px;
+        height: 250px;
+        background: #0d1117;
+        border: 2px solid var(--primary);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+    }
+    .experience-tag {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--primary);
+        color: #000;
+        padding: 5px 20px;
+        font-size: 0.8rem;
+        font-weight: 900;
+        border-radius: 5px;
+        white-space: nowrap;
+    }
+    .tech-badges {
+        display: flex;
+        gap: 15px;
+        margin-top: 35px;
+    }
+    .badge {
+        padding: 6px 15px;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 5px;
+        font-size: 0.8rem;
+        color: #8892b0;
+        font-family: 'Orbitron', sans-serif;
+    }
+    /* لجعل القسم متجاوب مع الموبايل */
+    @media (max-width: 768px) {
+        #founder-profile { text-align: center; }
+        .roles-container { font-size: 1rem; }
+        .tech-badges { justify-content: center; }
+    }
+</style>
+<style>
+    /* إجبار الجسم على عدم إظهار أي بياض */
+    html, body {
+        background-color: #05070a !important; /* لون الخلفية الأساسي للشركة */
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    /* ضبط خلفية الشبكة عشان متعملش مساحة زيادة */
+    .bg-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        pointer-events: none;
+        background-attachment: fixed;
+    }
+
+    /* إزالة أي هوامش زائدة من الأقسام الأخيرة */
+    section, footer {
+        margin-bottom: 0 !important;
+        padding-bottom: 50px;
+    }
+
+    /* تأكيد لون التذييل لمنع تسرب اللون الأبيض */
+    footer {
+        background-color: #000000 !important;
+    }
+</style>
+
+<script>
+    // كود إضافي للتأكد من أن الصفحة تنتهي عند آخر عنصر
+    document.body.style.backgroundColor = "#05070a";
+</script>
+<style>
+    /* 1. إصلاح الهيدر وإظهار اسم الشركة بوضوح */
+    header {
+        background: rgba(5, 7, 10, 0.95) !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        padding: 15px 5% !important;
+        border-bottom: 2px solid var(--primary) !important;
+        height: auto !important;
+    }
+
+    .logo {
+        color: var(--primary) !important; /* التأكد من أن اللون نيوني وليس أسود */
+        font-size: 24px !important;
+        font-family: 'Orbitron', sans-serif !important;
+        text-shadow: 0 0 15px var(--primary) !important;
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    /* 2. إصلاح الأرقام (الـ 80+ والـ 150+) عشان ميبقوش لازقين في بعض */
+    .achievements {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 30px !important;
+        margin-top: 100px !important; /* إبعادها عن الهيدر */
+        padding: 40px 5% !important;
+    }
+
+    .counter-box {
+        min-width: 120px !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* 3. إصلاح النصوص المتداخلة تحت الأرقام */
+    .counter-box p {
+        font-size: 0.8rem !important;
+        letter-spacing: 1px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    /* 4. إخفاء أي مساحات بيضاء متسربة */
+    body {
+        background-color: #05070a !important;
+    }
+</style>
+
+<script>
+    // التأكد برمجياً من ظهور اللوجو
+    document.querySelector('.logo').innerHTML = 'AR_TITAN <span style="color:#fff">CORE</span>';
+</script>
+<style>
+    /* 1. حذف أي نصوص تائهة في وسط الشاشة */
+    .hero h1 span, 
+    .hero > span,
+    header + span {
+        display: none !important;
+    }
+
+    /* 2. ضبط اللوجو في الهيدر ليكون قطعة واحدة محترمة */
+    .logo {
+        color: var(--primary) !important;
+        font-family: 'Orbitron', sans-serif !important;
+        font-weight: 900 !important;
+        text-shadow: 0 0 10px rgba(0, 242, 254, 0.5) !important;
+    }
+
+    /* 3. تنظيف المسافات بين الأرقام عشان تظهر بشكل احترافي */
+    .achievements {
+        margin-top: 50px !important;
+        background: rgba(255, 255, 255, 0.02) !important;
+        border-radius: 20px !important;
+        padding: 30px !important;
+    }
+
+    /* 4. التأكد من أن الخلفية سوداء تماماً ولا يوجد بياض */
+    section, body, html {
+        background-color: #05070a !important;
+    }
+</style>
+
+<script>
+    // كود جافا سكريبت سريع لمسح أي كلمة CORE تائهة في الصفحة
+    window.addEventListener('load', function() {
+        const heroElements = document.querySelectorAll('.hero h1, .hero p');
+        heroElements.forEach(el => {
+            if(el.innerText === 'CORE') el.style.display = 'none';
+        });
+    });
+</script>
+<section id="about-core" class="reveal" style="padding: 100px 8%; background: linear-gradient(to bottom, #05070a, #0d1117); position: relative;">
+    <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+        <h4 class="titan-font" style="color: var(--primary); letter-spacing: 5px; margin-bottom: 20px;">WHO WE ARE</h4>
+        <h2 style="font-size: 3rem; color: #fff; margin-bottom: 30px; font-family: 'Cairo', sans-serif;">نحن القوة المحركة للابتكار الرقمي</h2>
+        
+        <p style="color: #8892b0; line-height: 2; font-size: 1.2rem; text-align: justify; direction: rtl;">
+            شركة **AR_TITAN CORE** ليست مجرد شركة برمجيات، بل هي صرح تكنولوجي يضم أكثر من **80 مهندس مختص** في صياغة المستقبل. نحن متخصصون في تسخير قدرات **الذكاء الاصطناعي (AI)** وتحويلها إلى حلول واقعية تخدم الشركات الكبرى والناشئة. بفضل خبراتنا العميقة في لغات البرمجة العالمية مثل **Python, C++, Rust, و JavaScript**، استطعنا بناء بنية تحتية رقمية لآلاف المستخدمين.
+        </p>
+
+        <div class="special-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 50px;">
+            <div class="spec-item">🛡️ الأمن السيبراني</div>
+            <div class="spec-item">🌐 تطوير المواقع</div>
+            <div class="spec-item">🎮 برمجة الألعاب</div>
+            <div class="spec-item">🤖 تطبيقات الذكاء الاصطناعي</div>
+            <div class="spec-item">📱 تطبيقات الموبايل</div>
+            <div class="spec-item">⚙️ مهندس نظم متكاملة</div>
+        </div>
+
+        <p style="color: var(--primary); margin-top: 40px; font-weight: bold; font-family: 'Orbitron', sans-serif;">
+            DRIVEN BY CODE | POWERED BY INTELLIGENCE
+        </p>
+    </div>
+</section>
+
+<style>
+    .spec-item {
+        background: rgba(0, 242, 254, 0.05);
+        border: 1px solid rgba(0, 242, 254, 0.2);
+        padding: 15px;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .spec-item:hover {
+        background: var(--primary);
+        color: #000;
+        box-shadow: 0 0 20px var(--primary);
+        transform: scale(1.05);
+    }
+
+    #about-core p {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* إضافة تأثير شعاع خلفي */
+    #about-core::after {
+        content: '';
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 300px; height: 300px;
+        background: radial-gradient(circle, rgba(0, 242, 254, 0.1) 0%, transparent 70%);
+        transform: translate(-50%, -50%);
+        z-index: 0;
+    }
+</style>
+    
+  </body>
+  
+</html>
